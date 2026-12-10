@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071849-5518-LuoMcCulloughTsikalasCompletePseudoPickQuotientPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X$ be a set and let $k,\\ell:X\\times X\\to\\mathbb C$ be reproducing kernels, with $k(x,y)\\ne 0$ for every $x,y\\in X$. Write $K\\succeq 0$ when a scalar- or matrix-valued kernel $K$ is positive semidefinite, meaning that all its finite block matrices of evaluations are positive semidefinite.\n\nThe pair $(k,\\ell)$ is called **complete pseudo-Pick** if, for every pair of positive integers $n,m$, every list of points $z_1,\\ldots,z_n\\in X$, and every list of matrices $W_1,\\ldots,W_n\\in M_m(\\mathbb C)$ satisfying\n\n$$\\big[(I_m-W_iW_j^*)k(z_i,z_j)\\big]_{i,j=1}^{n}\\succeq 0,$$\n\nthere exists a contractive multiplier $\\Phi$ on the reproducing kernel Hilbert space $H_\\ell\\otimes\\mathbb C^m$ such that $\\Phi(z_i)=W_i$ for every $i$. Equivalently, $\\Phi:X\\to M_m(\\mathbb C)$ interpolates the data and the matrix-valued kernel\n\n$$ (x,y)\\longmapsto (I_m-\\Phi(x)\\Phi(y)^*)\\ell(x,y) $$\n\nis positive semidefinite on $X$.\n\nIf $(k,\\ell)$ is complete pseudo-Pick, must the pointwise quotient kernel be positive semidefinite?\n\n$$\\frac{\\ell}{k}\\succeq 0,\\qquad (\\ell/k)(x,y)=\\frac{\\ell(x,y)}{k(x,y)}.$$",
+          "title": "Luo–McCullough–Tsikalas Question 9.3 on quotient positivity for complete pseudo-Pick pairs",
+          "value": "The question tests whether complete pseudo-Pick interpolation forces a positive semidefinite quotient kernel, a condition relevant to the Beurling–Lax–Halmos property of pairs."
+        },
+        "zh": {
+          "statement": "设 $X$ 为任意集合，$k,\\ell:X\\times X\\to\\mathbb C$ 为再生核，且对任意 $x,y\\in X$ 都有 $k(x,y)\\ne 0$。对于标量值或矩阵值核 $K$，记 $K\\succeq 0$ 表示 $K$ 半正定，即由任意有限点列求值得到的分块矩阵均半正定。\n\n若对任意正整数 $n,m$、任意点列 $z_1,\\ldots,z_n\\in X$ 和任意矩阵 $W_1,\\ldots,W_n\\in M_m(\\mathbb C)$，只要\n\n$$\\big[(I_m-W_iW_j^*)k(z_i,z_j)\\big]_{i,j=1}^{n}\\succeq 0,$$\n\n就存在再生核希尔伯特空间 $H_\\ell\\otimes\\mathbb C^m$ 上的收缩乘子 $\\Phi$，使得每个 $i$ 都满足 $\\Phi(z_i)=W_i$，则称 $(k,\\ell)$ 为**完全伪 Pick 核对**。等价地，函数 $\\Phi:X\\to M_m(\\mathbb C)$ 实现上述插值，且矩阵值核\n\n$$ (x,y)\\longmapsto (I_m-\\Phi(x)\\Phi(y)^*)\\ell(x,y) $$\n\n在 $X$ 上半正定。\n\n如果 $(k,\\ell)$ 是完全伪 Pick 核对，逐点相除得到的商核是否必为半正定？\n\n$$\\frac{\\ell}{k}\\succeq 0,\\qquad (\\ell/k)(x,y)=\\frac{\\ell(x,y)}{k(x,y)}.$$",
+          "title": "Luo–McCullough–Tsikalas 问题 9.3：完全伪 Pick 核对的商核半正定性",
+          "value": "本题考察完全伪 Pick 插值性质能否推出商核的半正定性，这与核对的 Beurling–Lax–Halmos 性质有关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shuaibing Luo",
+          "Scott McCullough",
+          "Georgios Tsikalas"
+        ],
+        "locator": "§9.2, p. 45 (PDF page 45), Definition 9.2 and Question 9.3.",
+        "path": "README.md",
+        "prior_credit": "Luo, McCullough and Tsikalas pose Question 9.3 in arXiv:2607.25088v2. At the cited fixed revision, the TrureTuring project formalizes its negation using a three-point pair of positive semidefinite kernels. The formal counterexample satisfies complete pseudo-Pick interpolation at every positive matrix size.",
+        "revision": "2c0ae43ae23b629ef2024effead9ac81ed8c9f9a",
+        "sha256": "a6b3dff5814cf10fc41175e996eb77fb35f363c8741fa2c6aeb358a1016150a3"
+      },
+      "state": "preparing",
+      "target_digest": "bfbe8be97055a45c297cfadd856c2de1c3e125429e8324f7b96e834389f1a53b"
+    }
+  }
 }
