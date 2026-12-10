@@ -24,6 +24,30 @@
           "value": "本题考察完全伪 Pick 插值性质能否推出商核的半正定性，这与核对的 Beurling–Lax–Halmos 性质有关。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition includes one observation and one matrix entry. Observation lists may repeat points. Empty observations impose no extra condition because the zero multiplier supplies an empty interpolation, and an empty domain has a vacuously positive quotient.",
+        "correspondence": {
+          "conclusion": "The consequent is positive semidefiniteness of the scalar kernel whose value at each pair x and y is ell(x,y) divided by k(x,y).",
+          "correspondence": "The target flattens each matrix-valued block using a point index and a coefficient index. Finitely supported quadratic forms enforce positivity of every finite restriction. For multiplier contractivity, the Section 3 criterion uses both scalar kernels equal to ell.",
+          "definitions": "Section 1.1 defines reproducing kernels by positivity of every finite evaluation matrix. Definition 9.2 supplies the Pick interpolation condition, and Section 3 gives the kernel criterion for multiplier norm at most one.",
+          "hypotheses": "Both scalar kernels on the same set are positive semidefinite, every entry of k is nonzero, and the pair satisfies complete pseudo-Pick interpolation for every positive observation count and matrix size.",
+          "reviewer": "site-review-z6VD9yZthXVHbGeqZ6Ohb2Re7IRBWfzRNv8G3g7KEQA",
+          "scope": "The frozen statement encodes the affirmative question for a pair on an arbitrary set, as in Definition 9.2. The authors’ comparison with complete Pick pairs and discussion of the BLH property occupy related passages of Section 9.2.",
+          "source_statement": "Question 9.3, Section 9.2 on page 45 of arXiv:2607.25088v2, asks whether the pointwise quotient is positive semidefinite for a complete pseudo-Pick pair with a nowhere-zero first kernel."
+        },
+        "dependencies": "The frozen file imports Mathlib.Analysis.Matrix.Order and opens Matrix and ComplexOrder for matrix identity, conjugate transpose and complex positivity. The source correspondence uses the multiplier criterion in Section 3 on page 15.",
+        "domains": "The target uses X : Type, complex scalar kernels on X times X, and square complex matrix values indexed by Fin m. The arbitrary-set statement includes infinite X and the finite domain used by the cited refutation.",
+        "evidence": {
+          "audit_sha256": "c7b60b8766c394a904ce25708f9428f430b1d6aec017c17b0405b007e5adbdcf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "218203de7e8e978312211225f068577cb17a807950dbabcf2f0f90486551eb6d"
+        },
+        "nonvacuity": "Positive Pick data exist, for example with every matrix value zero, because the corresponding block kernel reduces to k times the identity. The fixed upstream statement gives a three-point pair realizing all the hypotheses whose quotient fails positive semidefiniteness.",
+        "preparer": "site-publication-2c0ae43ae23b629ef2024effead9ac81ed8c9f9a",
+        "reviewer": "site-review-z6VD9yZthXVHbGeqZ6Ohb2Re7IRBWfzRNv8G3g7KEQA",
+        "source_sha256": "a6b3dff5814cf10fc41175e996eb77fb35f363c8741fa2c6aeb358a1016150a3",
+        "target_digest": "bfbe8be97055a45c297cfadd856c2de1c3e125429e8324f7b96e834389f1a53b"
+      },
       "source": {
         "authors": [
           "Shuaibing Luo",
@@ -36,7 +60,7 @@
         "revision": "2c0ae43ae23b629ef2024effead9ac81ed8c9f9a",
         "sha256": "a6b3dff5814cf10fc41175e996eb77fb35f363c8741fa2c6aeb358a1016150a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bfbe8be97055a45c297cfadd856c2de1c3e125429e8324f7b96e834389f1a53b"
     }
   }
