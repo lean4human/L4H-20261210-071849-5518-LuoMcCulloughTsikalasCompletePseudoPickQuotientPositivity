@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive semidefiniteness permits singular Gram matrices. For repeated points, the evaluation matrix is a pullback of one on distinct points and preserves positivity.",
+      "clause": "reproducing-kernels",
+      "conclusion": "The two positivity assumptions supply the scalar input kernels for Definition 9.2 and the implication in Question 9.3.",
+      "definitions": "Matrix.PosSemidef on X encodes Hermitian positivity on every finitely supported complex vector, equivalent to the finite evaluation matrix criterion on page 2.",
+      "dependencies": "Mathlib.Analysis.Matrix.Order supplies the matrix predicate for arbitrary index types, with ComplexOrder providing the comparison on complex quadratic forms.",
+      "hypotheses": "Both k and ell enter as positive semidefinite kernels, and the quantifier uses the same set X for their row and column indices.",
+      "nonvacuity": "The constant kernel equal to one on a singleton meets the two positivity assumptions. The premises also allow the archived three-point kernels.",
+      "quantifiers": "The implication first quantifies over a common type X and over two complex kernels defined on all pairs of elements of X.",
+      "scope_and_credit": "Section 1.1, page 2, gives the kernel convention. The common arbitrary set in Definition 9.2 determines the domain of the registered question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty X this premise is vacuous. On a singleton it requires the unique diagonal value of k to be nonzero.",
+      "clause": "nowhere-zero-denominator",
+      "conclusion": "Every denominator that occurs in the pointwise quotient is defined by a nonzero complex input.",
+      "definitions": "The Lean formula k x y ≠ 0 spells out the entrywise meaning of non-vanishing in Question 9.3.",
+      "dependencies": "The hypothesis uses ordinary inequality of complex numbers, and the quotient uses ordinary complex division of scalar kernel values.",
+      "hypotheses": "Non-vanishing is an explicit premise in addition to the separate positive semidefiniteness of k and ell.",
+      "nonvacuity": "The constant kernel equal to one meets the non-vanishing premise on every set and agrees with the positive semidefinite kernel convention.",
+      "quantifiers": "Both variables x and y range universally over the entire common set, so the hypothesis applies to off-diagonal pairs as well as diagonal entries.",
+      "scope_and_credit": "The restriction is explicit in Question 9.3 on page 45. Definition 9.2 itself can be stated for kernels before imposing this restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cases n = 1 and m = 1 are included, and the function z allows repeated points exactly as the point lists in Definition 9.2 do.",
+      "clause": "interpolation-data",
+      "conclusion": "The data are the universally quantified inputs to the conditional existence of an interpolating multiplier.",
+      "definitions": "The length of the point list is n. The symbol m renames the positive size denoted by k in the paper, which also uses k for the first kernel.",
+      "dependencies": "The encoding uses natural numbers and their finite index types. Square matrices use Fin m for both indices and complex entries.",
+      "hypotheses": "The guards 0 < n and 0 < m make the same positive-integer assumptions as Definition 9.2. The point and matrix lists are otherwise arbitrary.",
+      "nonvacuity": "A single point of a nonempty domain and a one-by-one zero value form interpolation data satisfying the Pick premise for a positive kernel.",
+      "quantifiers": "For every positive n and m, the two functions on Fin n range over all point lists and all lists of m by m complex matrices.",
+      "scope_and_credit": "Definition 9.2 quantifies over all matrix sizes, which is the complete version of the pseudo-Pick interpolation property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At matrix size one the formula specializes to scalar Pick positivity. Repeated points still contribute blocks at each observation index.",
+      "clause": "pick-matrix",
+      "conclusion": "The expression in the definition is the flattened matrix whose positivity selects exactly the admissible interpolation data of Definition 9.2.",
+      "definitions": "The block is the matrix (I_m minus W_i W_j^*) multiplied by the scalar k(z_i,z_j). Lean computes the matrix product and conjugate transpose before taking the entry.",
+      "dependencies": "Matrix multiplication, the square matrix identity, and conjugate transpose implement the block expression. Matrix.PosSemidef checks the assembled matrix.",
+      "hypotheses": "CompletePseudoPick requires positive semidefiniteness of the assembled block matrix as the premise for extending these particular data.",
+      "nonvacuity": "When every W_i is zero the blocks are k(z_i,z_j) times the identity, which is positive semidefinite for a positive semidefinite k.",
+      "quantifiers": "Every pair of observation indices i and j contributes an entire m by m block, with all pairs of coefficient indices in Fin m.",
+      "scope_and_credit": "This is the Pick matrix displayed in Definition 9.2 on page 45. Its kernel factor is the first kernel k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The kernel characterization applies to degenerate positive semidefinite ell as well. A zero ell gives the zero Hilbert space and the zero defect kernel.",
+      "clause": "contractive-multiplier",
+      "conclusion": "Positivity of this kernel is equivalent to Phi acting as a multiplier of operator norm at most one on H_ell tensor C^m.",
+      "definitions": "Section 3 specializes to C = 1, both kernels equal to ell and both coefficient spaces equal to C^m, producing the kernel ell(x,y) times (I_m minus Phi(x)Phi(y)^*).",
+      "dependencies": "Mathlib matrix positivity applies on X times Fin m. The analytic justification is the multiplier norm characterization in Section 3, page 15.",
+      "hypotheses": "The underlying scalar ell is positive semidefinite and the square values of Phi use the same matrix size as the interpolation data.",
+      "nonvacuity": "The zero function Phi yields the positive kernel ell times the matrix identity and therefore satisfies the contraction condition.",
+      "quantifiers": "For each interpolation problem, the candidate Phi is defined on every point of X. The positivity predicate tests all pairs of point and coefficient indices.",
+      "scope_and_credit": "Definition 9.2 uses H_ell tensor C^m for both the domain and codomain of multiplication, as the frozen manuscript and definition encode.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At repeated points the same Phi is evaluated at that point each time. In a one-point observation list the target imposes exactly one equality.",
+      "clause": "interpolating-extension",
+      "conclusion": "One and the same contractive multiplier must match every supplied value, including every occurrence of a point in the list.",
+      "definitions": "The existential function with values in square complex matrices represents the multiplier, and the conjunction includes its contraction predicate and the interpolation equalities.",
+      "dependencies": "The existential clause uses LMTQ93.IsContractiveMultiplier for the multiplier norm condition and ordinary equality of matrices for matching each value.",
+      "hypotheses": "The existential obligation is triggered by the positive semidefinite Pick matrix built from the supplied points and the matrix data.",
+      "nonvacuity": "For zero matrix data the globally zero Phi is a contractive interpolating witness, and the archived refutation satisfies the universal interpolation clause.",
+      "quantifiers": "For each admissible input the target requires one function Phi on X that satisfies equality at every observation index i in Fin n.",
+      "scope_and_credit": "The last sentence of Definition 9.2 on page 45 requires exactly this extension obligation for every admissible list of data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an empty domain quotient positivity is vacuous. On a singleton the quotient has a nonnegative diagonal entry because k has a positive nonzero diagonal.",
+      "clause": "quotient-positivity",
+      "conclusion": "Question 9.3 asks whether the quotient is positive semidefinite. The Lean target asserts that consequent in the stated direction.",
+      "definitions": "The quotient kernel is the entrywise scalar function ell x y divided by k x y. Its positivity uses the same finite restriction criterion as input kernel positivity.",
+      "dependencies": "The Lean conclusion uses scalar complex division and Matrix.PosSemidef, while the source comparison uses the definition of reproducing kernel positivity on page 2.",
+      "hypotheses": "The registered implication assumes positive semidefinite k and ell, nowhere-zero k, and the complete pseudo-Pick property of the pair before asserting quotient positivity.",
+      "nonvacuity": "Question 9.3 has substantive instances. The pinned public theorem negates the implication via a three-point pair with a negative quotient quadratic form.",
+      "quantifiers": "The affirmative implication ranges over every common domain and kernel pair satisfying the three kernel premises and the complete pseudo-Pick hypothesis.",
+      "scope_and_credit": "Luo, McCullough and Tsikalas pose the affirmative implication on page 45. The existing formal negation is the fixed TrureTuring theorem result at line 577.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "218203de7e8e978312211225f068577cb17a807950dbabcf2f0f90486551eb6d",
+  "repository": "lean4human/L4H-20261210-071849-5518-LuoMcCulloughTsikalasCompletePseudoPickQuotientPositivity",
+  "reviewer_operation": "site-review-z6VD9yZthXVHbGeqZ6Ohb2Re7IRBWfzRNv8G3g7KEQA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 9.3 and the immediately preceding Definition 9.2 on page 45 supply the complete quantified statement. The frozen README and Target.lean cover both positive semidefinite kernels on one set, nowhere-zero k, every positive observation count and matrix size, all point and matrix data, positivity of the Pick block matrix, a single same-space contractive multiplier agreeing at every observation, and positivity of the entrywise quotient as the consequent. The positivity convention comes from Section 1.1 on page 2. Section 3 on page 15 provides the equivalent kernel criterion for multiplier norm at most one.",
+  "source_digest": "a6b3dff5814cf10fc41175e996eb77fb35f363c8741fa2c6aeb358a1016150a3",
+  "target_id": "proposition"
+}
